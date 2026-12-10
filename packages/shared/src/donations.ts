@@ -55,7 +55,11 @@ export const createDonationSchema = z
 		},
 	);
 
-export type CreateDonationInput = z.infer<typeof createDonationSchema>;
+type ParsedDonationInput = z.infer<typeof createDonationSchema>;
+type DonationDefaults = "isAnonymous" | "wants80G";
+/** The form may omit fields whose schema supplies a default. */
+export type CreateDonationInput = Omit<ParsedDonationInput, DonationDefaults> &
+	Partial<Pick<ParsedDonationInput, DonationDefaults>>;
 
 export interface DonationCheckout {
 	donationId: string;

@@ -282,6 +282,7 @@ describe("PayoutsService", () => {
 					donorEmail: "donor@example.com",
 				})
 				.returning();
+			if (!donation) throw new Error("Failed to create pending donation");
 
 			await expect(
 				service.refundDonation(admin.id, donation.id),
@@ -306,6 +307,7 @@ describe("PayoutsService", () => {
 					donorEmail: "donor@example.com",
 				})
 				.returning();
+			if (!donation) throw new Error("Failed to create completed donation");
 
 			const res = await service.refundDonation(admin.id, donation.id);
 			expect(res.refundId).toBeDefined();

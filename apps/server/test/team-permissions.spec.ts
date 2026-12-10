@@ -84,6 +84,7 @@ describe("team permission matrix", () => {
 				organizations,
 				new StubStorageProvider(),
 				null as never,
+				null as never,
 			),
 			engagement: new EngagementService(
 				database as never,

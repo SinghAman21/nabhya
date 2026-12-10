@@ -10,6 +10,7 @@ import type {
 	CreatePayoutProfileInput,
 	PayoutProfileView,
 } from "@nabhya/shared";
+import { businessTypeSchema } from "@nabhya/shared";
 import {
 	BadRequestException,
 	Inject,
@@ -21,6 +22,7 @@ import { eq } from "drizzle-orm";
 import { AuditService } from "../../common/audit";
 import { decrypt, encrypt } from "../../common/crypto/encryption";
 import { DB_TOKEN } from "../../common/database";
+import { takeFirstOrThrow } from "../../common/utils/rows";
 import { NotificationsService } from "../notifications/notifications.service";
 import {
 	type PayoutProfileForOnboarding,
@@ -146,7 +148,7 @@ export class PayoutsService {
 			updatedAt: new Date(),
 		};
 
-		const [row] = await this.db
+		const rows = await this.db
 			.insert(organizationPayoutProfiles)
 			.values(values)
 			.onConflictDoUpdate({
@@ -161,6 +163,8 @@ export class PayoutsService {
 				},
 			})
 			.returning();
+
+		const row = takeFirstOrThrow(rows, "save payout profile");
 
 		void this.audit.record({
 			performedBy: userId,
@@ -271,7 +275,7 @@ export class PayoutsService {
 				const { accountId: newAccountId } =
 					await this.razorpayRoute.createLinkedAccount(org, {
 						legalEntityName: profile.legalEntityName,
-						businessType: profile.businessType,
+						businessType: businessTypeSchema.parse(profile.businessType),
 						pan: profile.pan,
 						signatoryEmail: profile.signatoryEmail,
 						signatoryPhone: profile.signatoryPhone,
@@ -564,7 +568,7 @@ export class PayoutsService {
 					mappedStatus = "NEEDS_CLARIFICATION";
 
 				if (mappedStatus && mappedStatus !== profile.razorpayStatus) {
-					const [updated] = await this.db
+					const updatedRows = await this.db
 						.update(organizationPayoutProfiles)
 						.set({
 							razorpayStatus: mappedStatus,
@@ -578,7 +582,9 @@ export class PayoutsService {
 						)
 						.returning();
 
-					return this.toView(updated);
+					return this.toView(
+						takeFirstOrThrow(updatedRows, "sync payout status"),
+					);
 				}
 			} catch (err) {
 				this.logger.warn(

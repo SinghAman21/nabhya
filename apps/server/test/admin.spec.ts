@@ -63,6 +63,7 @@ describe("AdminService", () => {
 			db as never,
 			audit,
 			new NotificationsService(db as never),
+			{ startOnboarding: async () => undefined } as never,
 		);
 		feed = new FeedService(
 			db as never,

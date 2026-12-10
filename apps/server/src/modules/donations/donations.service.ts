@@ -120,7 +120,7 @@ export class DonationsService {
 					status: "PENDING",
 					provider: this.payments.name,
 					message: input.message ?? null,
-					isAnonymous: input.isAnonymous,
+					isAnonymous: input.isAnonymous ?? false,
 					donorName: donor?.name ?? input.donorName ?? null,
 					donorEmail: donor?.email ?? input.donorEmail ?? null,
 					wants80G: input.wants80G ?? false,
