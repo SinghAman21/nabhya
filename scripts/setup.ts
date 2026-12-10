@@ -14,7 +14,7 @@ import {
 } from "@clack/prompts";
 import open from "open";
 
-import { inspectDatabase, pushSchema } from "./lib/db";
+import { inspectDatabase, migrateSchema } from "./lib/db";
 import {
 	ENV_PATH,
 	envExists,
@@ -98,7 +98,7 @@ async function decideOnExistingEnv(): Promise<"keep" | "overwrite"> {
 				{
 					value: "keep",
 					label: "Keep current .env",
-					hint: "skip to schema push",
+					hint: "skip to migrations",
 				},
 				{
 					value: "overwrite",
@@ -224,7 +224,7 @@ async function ensureDatabaseReady(directUrl: string | undefined) {
 
 	if (state.kind === "nabhya") {
 		s.stop(
-			`Database already has nabhya schema (${state.tableCount} tables) - will be idempotent`,
+			`Database already has nabhya schema (${state.tableCount} tables) - checking migration history next`,
 		);
 		return;
 	}
@@ -242,7 +242,7 @@ async function ensureDatabaseReady(directUrl: string | undefined) {
 	process.stderr.write(
 		`\n  ${color.yellow("⚠")} Found ${state.tables.length} tables that don't look like nabhya:\n` +
 			`    ${sample}${more}\n` +
-			"  Pushing the schema could conflict with existing tables.\n\n",
+			"  Applying migrations could conflict with existing tables.\n\n",
 	);
 	if (CI_MODE) {
 		process.stderr.write(
@@ -262,7 +262,7 @@ async function ensureDatabaseReady(directUrl: string | undefined) {
 
 async function applyDatabase() {
 	await maybeSay(["Wiring up the database now. This takes a few seconds."]);
-	await pushSchema(DRY_RUN);
+	await migrateSchema(DRY_RUN);
 }
 
 async function offerDevServer() {
@@ -289,7 +289,7 @@ function getVersion(): string {
 }
 
 async function loadEnvForChildProcesses() {
-	// db:push reads from process.env, so load .env into it
+	// db:migrate reads from process.env, so load .env into it
 	const env = readEnv();
 	for (const [k, v] of Object.entries(env)) {
 		if (v && !process.env[k]) process.env[k] = v;
@@ -301,7 +301,7 @@ async function main() {
 	banner();
 	await maybeSay([
 		`Welcome to nabhya v${getVersion()}.`,
-		"I'll wire up your Supabase database and push the schema.",
+		"I'll wire up your Supabase database and apply migrations.",
 		"Should take about two minutes.",
 	]);
 

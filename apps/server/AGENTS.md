@@ -121,8 +121,7 @@ Guard order (all global `APP_GUARD`s in `app.module.ts`):
 - `trust proxy` is set to 1; remove it if there is no proxy in front, or every
   client shares one rate-limit bucket.
 - Schedule `POST /api/admin/events/close-finished` (hourly is plenty).
-- Non-production boots still run `drizzle-kit push` from
-  `common/database/database.module.ts`; switch to applying migrations before real
-  data lands.
+- Server boot never changes the database. Run `pnpm db:migrate` before starting
+  the server after schema changes. `drizzle-kit push` bypasses migration history.
 - First superadmin: `AdminService.grantSuperadmin` is deliberately unrouted - run it
   from a script or set `user_roles` by hand.

@@ -21,10 +21,6 @@
 			"dependsOn": ["^check-types"],
 			"inputs": ["src/**", "tsconfig.json"]
 		},
-		"db:push": {
-			"cache": false,
-			"dependsOn": ["^build"]
-		},
 		"db:generate": {
 			"cache": false
 		},

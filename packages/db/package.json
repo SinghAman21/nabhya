@@ -13,10 +13,10 @@
 		}
 	},
 	"scripts": {
-		"db:push": "drizzle-kit push",
 		"db:generate": "drizzle-kit generate",
 		"db:studio": "drizzle-kit studio",
 		"db:migrate": "drizzle-kit migrate",
+		"db:reconcile-history": "tsx scripts/reconcile-pushed-migrations.ts",
 		"db:seed": "tsx src/seed.ts",
 		"db:seed:demo": "tsx src/seed-demo.ts",
 		"db:seed:flex": "tsx src/seed-flex.ts",

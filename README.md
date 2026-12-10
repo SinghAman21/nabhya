@@ -64,7 +64,7 @@ there) - don't mix these up.
 # Pooled connection (transaction-mode pgbouncer, port 6543) - used by the app.
 DATABASE_URL="postgresql://postgres.<project-ref>:<password>@aws-0-<region>.pooler.supabase.com:6543/postgres"
 
-# Session pooler (port 5432) - used by Drizzle Kit for push/generate/studio.
+# Session pooler (port 5432) - used by Drizzle Kit for migrate/studio.
 DIRECT_URL="postgresql://postgres.<project-ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres"
 
 CORS_ORIGIN="http://localhost:8081"
@@ -93,12 +93,39 @@ EXPO_PUBLIC_SUPABASE_ANON_KEY="<anon-public-key>"
 # EXPO_PUBLIC_API_URL="http://192.168.1.42:3000"
 ```
 
-## 4. Push the database schema and seed it
+## 4. Apply migrations and seed the database
 
 ```bash
-pnpm db:push    # applies packages/db/src/schema to Supabase
+pnpm db:migrate # applies committed SQL migrations to Supabase
 pnpm --filter @nabhya/db db:seed   # seeds the 3 roles + 10 cause categories
 ```
+
+The server never changes tables on startup. After editing `packages/db/src/schema/`,
+run `pnpm db:generate`, review the SQL, then run `pnpm db:migrate` before starting
+the server. Do not use `drizzle-kit push` against a database managed by migrations:
+it changes the schema without recording migration history.
+If a migration is hand-written, also update the Drizzle snapshot; otherwise the
+next `db:generate` will rediscover the same schema changes. The `0020` snapshot
+reconciles the older hand-written migrations with the current schema.
+
+If a development database was previously auto-pushed through migrations 0016–0019
+while its history stops at 0015, stop the server and take a database backup. Then
+run the guarded, read-only check:
+
+```bash
+pnpm --filter @nabhya/db db:reconcile-history
+```
+
+If it reports that all objects match, record those four already-applied migrations
+and apply 0020 and later migrations:
+
+```bash
+pnpm --filter @nabhya/db exec tsx scripts/reconcile-pushed-migrations.ts --apply
+pnpm db:migrate
+```
+
+The repair refuses other history states or missing schema objects. It is a one-time
+repair, not part of normal setup.
 
 `db:seed` reads env relative to its own working directory, not `apps/server/`, so
 if it can't find your Supabase credentials, export them into your shell first:
@@ -152,7 +179,7 @@ these routes through Swagger at `http://localhost:3000/api/docs` or an API clien
 | `GET` / `POST /api/feed/:type/:id/comments` | Public / authenticated | List or add comments. |
 
 `type` is one of `POST`, `EVENT`, `NEED`, or `ANNOUNCEMENT` (route matching is case-insensitive).
-The schema change is included in migration `0007_feed_ranking.sql`; run `pnpm db:push` in
+The schema change is included in migration `0007_feed_ranking.sql`; run `pnpm db:migrate` in
 local development before exercising these routes.
 
 ## Everyday scripts
@@ -163,6 +190,7 @@ local development before exercising these routes.
 - `pnpm --filter server verify:di` - catches NestJS dependency-injection mistakes
   that `tsc` can't (run this after touching any constructor)
 - `pnpm db:generate` - generate a Drizzle migration after a schema change
+- `pnpm db:migrate` - apply pending SQL migrations to the configured database
 - `pnpm db:studio` - Drizzle Studio, a GUI over your Supabase database
 
 See `AGENTS.md` for the full architecture guide and the list of known traps

@@ -30,11 +30,12 @@ function runWithSpinner({
 			env: process.env,
 			shell: true,
 		});
-		let stderr = "";
-		child.stdout?.on("data", () => {});
-		child.stderr?.on("data", (chunk) => {
-			stderr += chunk.toString();
-		});
+		let output = "";
+		const collect = (chunk: Buffer) => {
+			output += chunk.toString();
+		};
+		child.stdout?.on("data", collect);
+		child.stderr?.on("data", collect);
 		child.on("error", (err) => {
 			s.stop(`${label} - failed`);
 			rejectRun(err);
@@ -45,19 +46,19 @@ function runWithSpinner({
 				resolveRun();
 			} else {
 				s.stop(`${label} - failed (exit ${code})`);
-				if (stderr.trim()) process.stderr.write(stderr);
+				if (output.trim()) process.stderr.write(output);
 				rejectRun(new Error(`${command} ${args.join(" ")} exited ${code}`));
 			}
 		});
 	});
 }
 
-export async function pushSchema(dryRun = false) {
+export async function migrateSchema(dryRun = false) {
 	await runWithSpinner({
-		label: "Pushing schema (drizzle-kit push)",
+		label: "Applying migrations (drizzle-kit migrate)",
 		// Run from monorepo root via pnpm filter
 		command: "pnpm",
-		args: ["--filter", "@nabhya/db", "db:push"],
+		args: ["--filter", "@nabhya/db", "db:migrate"],
 		dryRun,
 	});
 }
@@ -70,10 +71,7 @@ export type DbState =
 
 // Known sentinel tables that indicate a nabhya-managed schema.
 // Extend this list as tables are added to packages/db/src/schema.
-const NABHYA_SENTINEL_TABLES = new Set<string>([
-	// placeholder - add real table names here as the schema grows
-	// e.g. "users", "sessions", etc.
-]);
+const NABHYA_SENTINEL_TABLES = new Set<string>(["organizations", "user_roles"]);
 
 export async function inspectDatabase(url: string): Promise<DbState> {
 	const client = new Client({ connectionString: url });

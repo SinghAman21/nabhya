@@ -55,7 +55,7 @@ packages/config  base biome/tsconfig                (@nabhya/config)
 scripts/         interactive Supabase setup wizard (pnpm db:setup)
 ```
 
-Root scripts: `dev`, `build`, `check`, `db:setup|push|studio|generate|migrate`.
+Root scripts: `dev`, `build`, `check`, `db:setup|studio|generate|migrate`.
 
 Server scripts worth knowing: `pnpm --filter server test` (Vitest), `test:watch`,
 `test:coverage`, and `verify:di` - see trap 0.
@@ -574,10 +574,11 @@ Verify these are still true before relying on them. The server- and client-speci
 traps (DI metadata, correlated subqueries, styling, sign-out) live in the per-app
 AGENTS.md files; these are the repo-wide ones.
 
-1. **`drizzle-kit push` still runs on every non-production boot** in
-   `apps/server/src/common/database/database.module.ts`. Generated migrations exist,
-   but nothing applies them automatically yet - push is still what mutates your dev
-   database. Switch the boot path to `db:migrate` before real data lands.
+1. **Schema changes require migrations.** Server boot never changes the database.
+   Run `pnpm db:generate` after editing the schema, review the SQL, and run
+   `pnpm db:migrate` before starting the server. Do not use `drizzle-kit push`:
+   it changes tables without recording migrations and makes later migrations fail.
+   A hand-written schema migration also needs a matching Drizzle snapshot.
 2. **Without Supabase Storage credentials the server uses an in-memory storage
    stub.** Uploads appear to succeed and are discarded; a restart loses them. Set
    `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in `apps/server/.env` for real
