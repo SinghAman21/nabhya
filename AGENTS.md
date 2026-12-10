@@ -87,8 +87,8 @@ client-side traps: `apps/native/AGENTS.md`.
 ### Server (`apps/server`)
 
 NestJS 11, global `/api` prefix, deny-by-default JWT guard + role guard, response
-envelope `{ success, data, timestamp }`, Swagger at `/api/docs`. 148 routes across
-15 feature modules (18 controllers, including the app probes).
+envelope `{ success, data, timestamp }`, Swagger at `/api/docs`. 155 routes across
+16 feature modules (20 controllers, including the app probes).
 `apps/server/test/endpoints.spec.ts` inventories all registered controllers and
 asserts that count, so adding a route is a deliberate act that shows up in the diff. Architecture,
 guard model, module conventions and server traps: `apps/server/AGENTS.md`.
@@ -112,7 +112,7 @@ Drizzle ORM on Supabase Postgres. Schema in `packages/db/src/schema/`, config at
 `packages/db/src/migrations/` (`pnpm db:generate` after schema changes); the server
 test suite builds its database from them, so drift fails tests.
 
-**25 tables across 10 schema files:**
+**26 tables across 11 schema files:**
 - `users.ts` - `users` (`auth_user_id`, `bio`, `city`, `state`, optional `latitude` /
   `longitude`, `onboarded_at`,
   `suspended_reason`, verification + status), `roles`, `user_roles`, `user_documents`
@@ -135,6 +135,7 @@ test suite builds its database from them, so drift fails tests.
 - `publishing.ts` - `announcements` (draft/published, pinning), `financial_reports`
   (public transparency docs - distinct from private `organization_documents`)
 - `audit.ts` - `audit_logs`
+- `waitlist.ts` - public NGO waitlist submissions, visible only to superadmins
 
 Full Drizzle `relations()` are defined for every table, **except** that `users` does
 not expose reverse relations to `event_applications` / `need_pledges` / `user_documents`
@@ -166,7 +167,7 @@ donation receipts; required in production, logged-and-skipped in dev without
 
 ## Current state
 
-**Built:** auth end-to-end; 148 HTTP routes across `users`, `onboarding`,
+**Built:** auth end-to-end; 155 HTTP routes across `users`, `onboarding`,
 `organizations`, `categories`, `events`, `needs`, `feed`, `admin`, `uploads`,
 `engagement`, `publishing`, `certificates`, `donations` and `notifications`.
 NGO + volunteer onboarding; org events and needs management with

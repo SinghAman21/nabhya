@@ -10,3 +10,4 @@ export * from "./organizations";
 export * from "./payouts";
 export * from "./publishing";
 export * from "./users";
+export * from "./waitlist";

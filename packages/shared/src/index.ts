@@ -18,3 +18,4 @@ export * from "./roles";
 export * from "./search";
 export * from "./uploads";
 export * from "./volunteer";
+export * from "./waitlist";

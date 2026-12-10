@@ -53,6 +53,8 @@ const TITLES: Record<string, string> = {
 	"(admin)/volunteers": "Volunteers",
 	"(admin)/audit": "Activity log",
 	"(admin)/finance": "Finance",
+	"(admin)/waitlist": "NGO waitlist",
+	"join-waitlist": "Join the NGO waitlist",
 
 	notifications: "Notifications",
 	bookmarks: "Saved NGOs",

@@ -138,6 +138,7 @@ export default function AdminLayout() {
 					}}
 				/>
 				<Tabs.Screen name="categories" options={{ href: null }} />
+				<Tabs.Screen name="waitlist" options={{ href: null }} />
 				{/* Off the phone tab bar like Causes: reached from Overview. */}
 				<Tabs.Screen name="finance" options={{ href: null }} />
 			</Tabs>

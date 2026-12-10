@@ -445,6 +445,13 @@ export default function AdminOverviewScreen() {
 							>
 								Finance
 							</Button>
+							<Button
+								variant="outline"
+								size="sm"
+								onPress={() => router.push("/(admin)/waitlist" as Href)}
+							>
+								Waitlist
+							</Button>
 						</>
 					)}
 					<Button size="sm" onPress={() => setBroadcasting(true)}>

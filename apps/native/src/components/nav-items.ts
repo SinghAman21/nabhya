@@ -2,6 +2,7 @@ import {
 	Bell,
 	Building2,
 	CalendarDays,
+	ClipboardList,
 	FileCheck2,
 	FileText,
 	HandCoins,
@@ -112,6 +113,12 @@ export const ADMIN_NAV_ITEMS: NavItem[] = [
 		label: "Volunteers",
 		href: "/(admin)/volunteers",
 		icon: Users,
+		section: "Directory",
+	},
+	{
+		label: "Waitlist",
+		href: "/(admin)/waitlist",
+		icon: ClipboardList,
 		section: "Directory",
 	},
 	{

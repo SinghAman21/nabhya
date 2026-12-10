@@ -28,8 +28,8 @@ export function Header({ logo }: { logo: ReactNode }) {
 					<a className="landing-sign-in" href="/login">
 						Sign in <Icon name="ArrowUpRight" size={15} />
 					</a>
-					<Cta href="/signup" arrow={false} variant="secondary">
-						Register your NGO
+					<Cta href="/join-waitlist" arrow={false} variant="secondary">
+						Join NGO waitlist
 					</Cta>
 				</div>
 				<details
@@ -61,8 +61,8 @@ export function Header({ logo }: { logo: ReactNode }) {
 						<a onClick={close} href="#how-it-works">
 							How it works
 						</a>
-						<a onClick={close} href="/signup">
-							Register your NGO
+						<a onClick={close} href="/join-waitlist">
+							Join NGO waitlist
 						</a>
 						<a onClick={close} href="/login">
 							Sign in <Icon name="ArrowUpRight" />

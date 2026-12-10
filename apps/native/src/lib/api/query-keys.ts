@@ -7,6 +7,7 @@ export const queryKeys = {
 	onboardingStatus: ["onboarding", "status"] as const,
 	categories: ["categories"] as const,
 	adminCategories: ["admin", "categories"] as const,
+	adminWaitlist: (page: number) => ["admin", "waitlist", page] as const,
 
 	publicEvents: (params?: unknown) => ["events", "public", params] as const,
 	publicEvent: (id: string) => ["events", "public", "detail", id] as const,

@@ -23,6 +23,7 @@ import { PublishingModule } from "../modules/publishing/publishing.module";
 import { SearchModule } from "../modules/search/search.module";
 import { UploadsModule } from "../modules/uploads/uploads.module";
 import { UsersModule } from "../modules/users/users.module";
+import { WaitlistModule } from "../modules/waitlist/waitlist.module";
 import { AppController } from "./app.controller";
 
 @Module({
@@ -48,6 +49,7 @@ import { AppController } from "./app.controller";
 		DonationsModule,
 		AdminModule,
 		PayoutsModule,
+		WaitlistModule,
 	],
 	providers: [
 		// Order matters - guards run top to bottom. Rate limiting comes first so

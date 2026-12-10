@@ -141,6 +141,13 @@
 			"when": 1790000600000,
 			"tag": "0019_payout_notification_types",
 			"breakpoints": true
+		},
+		{
+			"idx": 20,
+			"version": "7",
+			"when": 1790000700000,
+			"tag": "0020_ngo_waitlist",
+			"breakpoints": true
 		}
 	]
 }

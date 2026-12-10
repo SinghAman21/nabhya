@@ -38,7 +38,9 @@ export default function RootLayout() {
 	const publicLanding =
 		Platform.OS === "web" &&
 		!email &&
-		segments.every((segment) => segment === "index");
+		segments.every(
+			(segment) => segment === "index" || segment === "join-waitlist",
+		);
 
 	useEffect(() => {
 		storage.get(THEME_KEY).then(() => setThemeRestored(true));
@@ -62,6 +64,7 @@ export default function RootLayout() {
 					<View style={{ flex: 1 }}>
 						<Stack screenOptions={HEADERLESS}>
 							<Stack.Screen name="index" />
+							<Stack.Screen name="join-waitlist" />
 							<Stack.Screen name="(auth)" />
 							<Stack.Screen name="role-select" />
 							<Stack.Screen name="(onboarding)" />

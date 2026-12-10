@@ -214,6 +214,7 @@ describe("HTTP surface", () => {
 				["../src/modules/search/search.controller", "SearchController"],
 				["../src/modules/uploads/uploads.controller", "UploadsController"],
 				["../src/modules/users/users.controller", "UsersController"],
+				["../src/modules/waitlist/waitlist.controller", "WaitlistController"],
 			].map(async ([path, name]) => {
 				const mod = await import(/* @vite-ignore */ path as string);
 				const controller = mod[name as string];
@@ -262,7 +263,7 @@ describe("HTTP surface", () => {
 	it("exposes the expected number of endpoints", () => {
 		// A bare count, so adding or deleting a route is a deliberate act that
 		// shows up in the diff rather than passing unnoticed.
-		expect(routes.length).toBe(153);
+		expect(routes.length).toBe(155);
 	});
 
 	it("mounts every route under the /api prefix", () => {
@@ -383,6 +384,7 @@ describe("HTTP surface", () => {
 				"GET /api/organizations/:id/team",
 				"GET /api/organizations/nearby",
 				"POST /api/donations/webhook",
+				"POST /api/waitlist",
 			].sort(),
 		);
 	});

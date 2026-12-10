@@ -24,8 +24,8 @@ export function LandingHero() {
 				</p>
 				<div className="hero-actions">
 					<Cta href="/events">Explore opportunities</Cta>
-					<a className="landing-text-link" href="/signup">
-						Register your NGO <span aria-hidden="true">↗</span>
+					<a className="landing-text-link" href="/join-waitlist">
+						Join NGO waitlist <span aria-hidden="true">↗</span>
 					</a>
 				</div>
 				<p className="hero-journey">

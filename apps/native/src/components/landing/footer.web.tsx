@@ -21,7 +21,7 @@ export function Footer({ logo }: { logo: ReactNode }) {
 					<nav aria-label="Get involved">
 						<p>Get involved</p>
 						<a href="/signup">Join as a volunteer</a>
-						<a href="/signup">Register your NGO</a>
+						<a href="/join-waitlist">Join NGO waitlist</a>
 						<a href="/login">Sign in</a>
 					</nav>
 					<nav aria-label="About Nabhya">
